@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F7B84454-D93
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrecinhoBOT.Api", "src\Precinhobot.Api\PrecinhoBOT.Api.csproj", "{967E598B-A545-4863-A50F-16D5EF1E26FD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrecinhoBOT.Business", "src\PrecinhoBOT.Business\PrecinhoBOT.Business.csproj", "{576C4DB9-21C8-467C-91CC-89334A03B1B7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,8 +22,13 @@ Global
 		{967E598B-A545-4863-A50F-16D5EF1E26FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{967E598B-A545-4863-A50F-16D5EF1E26FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{967E598B-A545-4863-A50F-16D5EF1E26FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{576C4DB9-21C8-467C-91CC-89334A03B1B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{576C4DB9-21C8-467C-91CC-89334A03B1B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{576C4DB9-21C8-467C-91CC-89334A03B1B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{576C4DB9-21C8-467C-91CC-89334A03B1B7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{967E598B-A545-4863-A50F-16D5EF1E26FD} = {F7B84454-D932-4176-AA14-DF7CC9084476}
+		{576C4DB9-21C8-467C-91CC-89334A03B1B7} = {F7B84454-D932-4176-AA14-DF7CC9084476}
 	EndGlobalSection
 EndGlobal
