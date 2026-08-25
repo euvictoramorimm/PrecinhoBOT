@@ -45,6 +45,9 @@ public class OfertasController : ControllerBase
     [HttpPatch("{id:guid}/preco")]
     public async Task<IActionResult> AtualizarPreco(Guid id, [FromBody] decimal novoPreco)
     {
+        if (novoPreco < 0)
+            return BadRequest("O preço não pode ser negativo.");
+
         var atualizada = await _ofertaService.AtualizarPrecoAsync(id, novoPreco);
         return atualizada ? NoContent() : NotFound();
     }

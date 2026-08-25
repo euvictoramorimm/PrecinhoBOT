@@ -30,11 +30,16 @@ public class OfertaProdutoService : IOfertaProdutoService
 
     public async Task<OfertaProduto?> CriarAsync(OfertaProduto oferta)
     {
+        if (oferta.PrecoAtual < 0)
+            return null;
+
         var produto = await _produtoRepository.ObterPorIdAsync(oferta.ProdutoId);
         var loja = await _lojaRepository.ObterPorIdAsync(oferta.LojaId);
         if (produto is null || loja is null)
             return null;
 
+        oferta.Id = Guid.NewGuid();
+        oferta.CriadoEm = DateTime.UtcNow;
         oferta.UltimaVerificacaoEm = DateTime.UtcNow;
         oferta.Historico.Add(new HistoricoPreco
         {
@@ -49,6 +54,9 @@ public class OfertaProdutoService : IOfertaProdutoService
 
     public async Task<bool> AtualizarPrecoAsync(Guid id, decimal novoPreco)
     {
+        if (novoPreco < 0)
+            return false;
+
         var existente = await _ofertaRepository.ObterPorIdAsync(id);
         if (existente is null)
             return false;

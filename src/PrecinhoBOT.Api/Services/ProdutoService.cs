@@ -29,6 +29,8 @@ public class ProdutoService : IProdutoService
         if (categoria is null)
             return null;
 
+        produto.Id = Guid.NewGuid();
+        produto.CriadoEm = DateTime.UtcNow;
         await _produtoRepository.AdicionarAsync(produto);
         return produto;
     }

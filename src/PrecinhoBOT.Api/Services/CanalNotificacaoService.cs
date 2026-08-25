@@ -20,6 +20,8 @@ public class CanalNotificacaoService : ICanalNotificacaoService
 
     public async Task<CanalNotificacao> CriarAsync(CanalNotificacao canal)
     {
+        canal.Id = Guid.NewGuid();
+        canal.CriadoEm = DateTime.UtcNow;
         await _canalRepository.AdicionarAsync(canal);
         return canal;
     }

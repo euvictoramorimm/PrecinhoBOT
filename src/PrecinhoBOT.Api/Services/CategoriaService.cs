@@ -20,6 +20,8 @@ public class CategoriaService : ICategoriaService
 
     public async Task<Categoria> CriarAsync(Categoria categoria)
     {
+        categoria.Id = Guid.NewGuid();
+        categoria.CriadoEm = DateTime.UtcNow;
         await _categoriaRepository.AdicionarAsync(categoria);
         return categoria;
     }

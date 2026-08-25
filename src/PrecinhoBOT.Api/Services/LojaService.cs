@@ -20,6 +20,8 @@ public class LojaService : ILojaService
 
     public async Task<Loja> CriarAsync(Loja loja)
     {
+        loja.Id = Guid.NewGuid();
+        loja.CriadoEm = DateTime.UtcNow;
         await _lojaRepository.AdicionarAsync(loja);
         return loja;
     }
