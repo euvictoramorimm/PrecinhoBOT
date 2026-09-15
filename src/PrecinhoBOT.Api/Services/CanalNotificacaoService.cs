@@ -33,7 +33,6 @@ public class CanalNotificacaoService : ICanalNotificacaoService
             return false;
 
         existente.Nome = canal.Nome;
-        existente.Plataforma = canal.Plataforma;
         existente.IdentificadorExterno = canal.IdentificadorExterno;
         existente.Ativo = canal.Ativo;
         _canalRepository.Atualizar(existente);
