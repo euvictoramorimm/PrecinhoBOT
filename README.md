@@ -1,96 +1,125 @@
 # PrecinhoBOT
 
-Bot que monitora promoções de computadores, peças de PC, jogos, celulares e
-acessórios, e publica os achados em canais como Telegram/Discord.
+API em C# para cadastrar produtos e lojas, acompanhar ofertas e preparar a
+publicação de promoções em canais de notificação.
 
-Stack: C# / .NET 8 (LTS), arquitetura em camadas (`Api` / `Business` /
-`Data`, inspirada no padrão DevIO), EF Core + PostgreSQL.
+O projeto também é usado como trilha prática de aprendizado de C#. Por isso, o
+repositório contém exercícios, aulas e registros de aprendizagem além do código
+da aplicação.
 
-## Setup do ambiente (pra rodar o projeto do zero)
+## Estado atual
 
-### 1. Instalar o .NET 8 SDK
+O MVP da API já possui:
 
-O SDK é o que traz o compilador C# (Roslyn), o CLI (`dotnet new`,
-`dotnet build`, `dotnet run`...) e as ferramentas de projeto. Sem ele, só dá
-pra *rodar* apps .NET já prontos, não *criar/compilar*.
+- modelos de domínio para categorias, produtos, lojas, ofertas, histórico de
+  preços, canais de notificação e promoções publicadas;
+- controllers, serviços e repositórios para categorias, produtos, lojas,
+  ofertas e canais de notificação;
+- operações CRUD e filtros de produtos por categoria e ofertas por produto;
+- atualização específica do preço de uma oferta;
+- documentação interativa com Swagger;
+- armazenamento em memória seguro para acesso concorrente.
+
+Os dados ainda são temporários: ficam em memória e são perdidos sempre que a
+API é reiniciada. Banco de dados, coleta automática de ofertas e publicação em
+canais reais ainda não foram implementados.
+
+## Tecnologias
+
+- C# e .NET 8 (LTS)
+- ASP.NET Core Web API
+- Swagger/OpenAPI
+- arquitetura em camadas, atualmente dividida entre `Api` e `Business`
+
+## Estrutura do repositório
+
+```text
+PrecinhoBOT.sln
+├─ src/
+│  ├─ PrecinhoBOT.Api/       # Controllers, serviços, repositórios e bootstrap
+│  └─ PrecinhoBOT.Business/  # Entidades e regras centrais do domínio
+├─ exercises/                # Exercícios práticos de C#
+├─ lessons/                  # Aulas da trilha de aprendizado
+├─ learning-records/         # Registros do conteúdo praticado
+├─ assets/                   # Recursos usados pelas aulas
+├─ MISSION.md                # Objetivo da trilha de aprendizado
+├─ NOTES.md                  # Notas de acompanhamento
+└─ RESOURCES.md              # Referências de estudo
+```
+
+Projetos planejados para as próximas etapas:
+
+- `PrecinhoBOT.Data`: persistência com EF Core e PostgreSQL;
+- `PrecinhoBOT.Sources`: integrações e coletores de ofertas;
+- `PrecinhoBOT.Notifiers`: publicação em Telegram, Discord e outros canais.
+
+## Pré-requisitos
+
+Instale o SDK do .NET 8 e confirme a instalação:
 
 ```powershell
 winget install --id Microsoft.DotNet.SDK.8 --source winget
-```
-
-Fecha e abre um terminal novo, depois confirma:
-
-```powershell
 dotnet --version
-# esperado: 8.0.x
 ```
 
-Usamos a versão 8 porque é **LTS** (Long Term Support) — suporte estendido
-da Microsoft, versão que a maioria das empresas roda em produção.
+A versão exibida deve começar com `8.0`.
 
-### 2. Editor: VS Code + C# Dev Kit
+## Executando a API
+
+Na raiz do repositório:
 
 ```powershell
-code --install-extension ms-dotnettools.csdevkit
+dotnet restore
+dotnet run --project src/PrecinhoBOT.Api
 ```
 
-Dá IntelliSense, refactors e integração com o `dotnet` CLI direto no editor
-(usa o mesmo motor Roslyn por baixo dos panos).
+No ambiente de desenvolvimento, a documentação interativa fica disponível em:
 
-### 3. Clonar o repositório
+- `http://localhost:5127/swagger`
+- `https://localhost:7086/swagger`
+
+Ao usar HTTPS localmente, o navegador pode pedir a confirmação do certificado
+de desenvolvimento.
+
+## Endpoints
+
+| Recurso | Rota base | Operações disponíveis |
+| --- | --- | --- |
+| Categorias | `/api/categorias` | listar, buscar por ID, criar, atualizar e remover |
+| Produtos | `/api/produtos` | CRUD e filtro `?categoriaId={guid}` |
+| Lojas | `/api/lojas` | listar, buscar por ID, criar, atualizar e remover |
+| Ofertas | `/api/ofertas` | criar, listar, buscar, remover e filtrar por `?produtoId={guid}` |
+| Preço da oferta | `/api/ofertas/{id}/preco` | atualizar com `PATCH` |
+| Canais de notificação | `/api/canaisnotificacao` | listar, buscar por ID, criar, atualizar e remover |
+
+Os identificadores e a data de criação das entidades são gerados pela própria
+aplicação. A relação informada ao criar um produto ou uma oferta precisa existir
+previamente.
+
+## Compilação
+
+Para restaurar as dependências e validar toda a solução:
 
 ```powershell
-git clone https://github.com/euvictoramorimm/PrecinhoBOT.git
-cd PrecinhoBOT
+dotnet build PrecinhoBOT.sln
 ```
 
-### 4. Rodar a API
+## Trilha de aprendizado
+
+Os exercícios podem ser executados individualmente. Exemplo:
 
 ```powershell
-cd src/PrecinhoBOT.Api
-dotnet run
+dotnet run --project exercises/01-classes-objetos
 ```
 
-O terminal vai mostrar uma URL tipo `https://localhost:XXXXX`. Abre no
-navegador `https://localhost:XXXXX/swagger` (aceita o aviso de certificado
-autoassinado, é normal em ambiente local) pra ver a documentação
-interativa da API e testar os endpoints.
+Cada exercício com instruções próprias possui um `readme.md` em seu diretório.
+O objetivo geral da trilha está descrito em [MISSION.md](MISSION.md), e as
+referências recomendadas ficam em [RESOURCES.md](RESOURCES.md).
 
-## Comandos usados na criação do projeto (referência)
+## Próximos passos
 
-Só documentando como o esqueleto atual foi gerado — não precisa rodar de
-novo, é histórico:
-
-```powershell
-# Criar a solution (arquivo que agrupa os projetos)
-dotnet new sln -n PrecinhoBOT
-
-# Criar o projeto de Web API dentro de src/
-dotnet new webapi -n PrecinhoBOT.Api -o src/PrecinhoBOT.Api
-
-# Registrar o projeto na solution
-dotnet sln add src/PrecinhoBOT.Api
-
-# Gerar o .gitignore padrão pra projetos .NET (ignora bin/, obj/ etc)
-dotnet new gitignore
-
-# Commitar e enviar pro GitHub
-git add .
-git commit -m "Cria esqueleto inicial do projeto (PrecinhoBOT.Api)"
-git push
-```
-
-## Estrutura do projeto (planejada)
-
-```
-PrecinhoBOT.sln
-└─ src/
-   ├─ PrecinhoBOT.Api          # Web API + worker de background (ponto de entrada)
-   ├─ PrecinhoBOT.Business     # Regras de negócio, models de domínio, interfaces
-   ├─ PrecinhoBOT.Data         # EF Core (contexto, mappings, migrations, repositórios)
-   ├─ PrecinhoBOT.Sources      # Fontes de promoção plugáveis (scrapers/APIs por loja)
-   └─ PrecinhoBOT.Notifiers    # Publicadores plugáveis (Telegram, Discord, ...)
-```
-
-Ainda em construção — só `PrecinhoBOT.Api` existe até agora, com o
-endpoint de exemplo gerado pelo template (`/weatherforecast`).
+- adicionar testes automatizados;
+- implementar persistência com EF Core e PostgreSQL;
+- criar o histórico persistente de preços;
+- integrar fontes reais de promoções;
+- publicar promoções em canais de notificação.

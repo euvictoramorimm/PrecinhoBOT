@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lição 1 — Classes e objetos</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <p class="kicker">PrecinhoBOT · Fundamentos de C# · Lição 1</p>
+  <h1>Classe é o molde. Objeto é o produto criado.</h1>
+  <p class="lede">Em cerca de 20 minutos, você vai criar um produto em memória e completar o primeiro comportamento dele.</p>
+
+  <section class="callout">
+    <strong>Meta desta lição</strong>
+    <p>Ao terminar, você deverá conseguir apontar em um código qual nome representa a classe, qual variável representa o objeto, quais são as propriedades e qual é o método.</p>
+  </section>
+
+  <h2>1. As quatro peças</h2>
+  <div class="mapping">
+    <div><strong>Classe</strong>Define um tipo novo. É o molde chamado <code>Produto</code>.</div>
+    <div><strong>Objeto</strong>É uma instância concreta criada com <code>new</code>.</div>
+    <div><strong>Propriedade</strong>Guarda uma característica, como <code>Nome</code> ou <code>Preco</code>.</div>
+    <div><strong>Método</strong>Representa um comportamento, como gerar um resumo.</div>
+  </div>
+
+  <pre><code>public class Produto
+{
+    public string Nome { get; set; } = string.Empty;
+    public decimal Preco { get; set; }
+
+    public string Resumo()
+    {
+        return "Resumo ainda não implementado";
+    }
+}</code></pre>
+
+  <p><code>Produto</code> é a classe. Ela descreve o que todo produto possui e o que ele consegue fazer. Ainda não existe nenhum produto concreto.</p>
+
+  <pre><code>Produto produto = new Produto();
+produto.Nome = "SSD 1TB";
+produto.Preco = 399.90m;</code></pre>
+
+  <p>Agora existe um objeto. A variável <code>produto</code> aponta para uma instância de <code>Produto</code>. O sufixo <code>m</code> informa ao C# que o número é um <code>decimal</code>, tipo adequado para dinheiro.</p>
+
+  <section class="quiz">
+    <h2>Cheque rápido</h2>
+    <p>No segundo trecho, qual nome representa o objeto criado?</p>
+    <button data-answer="wrong">Produto</button>
+    <button data-answer="correct">produto</button>
+    <button data-answer="wrong">Nome</button>
+    <button data-answer="wrong">Preco</button>
+    <p class="feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="exercise">
+    <h2>2. Sua vez</h2>
+    <p>Abra <code>exercises/01-classes-objetos/Program.cs</code>. Altere somente o método <code>Resumo</code> para que ele devolva:</p>
+    <pre><code>Produto: SSD 1TB</code></pre>
+    <p>Você precisará combinar texto com a propriedade <code>Nome</code>. A sintaxe abaixo é chamada interpolação de strings:</p>
+    <pre><code>$"Algum texto {UmaPropriedade}"</code></pre>
+    <p>Antes de executar, tente prever se o teste mostrará sucesso ou falha.</p>
+    <pre><code>dotnet run --project exercises/01-classes-objetos</code></pre>
+    <p>Quando aparecer <strong>EXERCÍCIO CONCLUÍDO</strong>, volte ao chat e me envie o conteúdo do método <code>Resumo</code>. Eu vou conferir sua solução e pedir que você explique uma linha.</p>
+  </section>
+
+  <h2>Fonte principal</h2>
+  <p>Depois do exercício, consulte o <a href="https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/classes">tutorial oficial de classes e objetos da Microsoft</a>. Não precisa concluir o tutorial inteiro agora.</p>
+
+  <p class="next">Travou em uma palavra ou em uma mensagem do compilador? Pergunte no chat antes de procurar uma solução pronta. A dúvida faz parte da prática.</p>
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --ink: #17202a;
+  --muted: #5f6b76;
+  --paper: #fffdf8;
+  --panel: #f4efe4;
+  --accent: #8a4b08;
+  --accent-soft: #f5dfbf;
+  --success: #176b3a;
+  --line: #d8cdbb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e9e2d6;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.58;
+}
+
+main {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: clamp(28px, 6vw, 72px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgb(61 44 20 / 12%);
+}
+
+h1, h2, h3 { line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 7vw, 4.8rem); margin: 0 0 12px; }
+h2 { margin-top: 48px; font-size: 1.8rem; }
+h3 { margin-top: 30px; }
+p, li { font-size: 1.08rem; }
+.kicker { color: var(--accent); font: 700 .82rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.lede { color: var(--muted); font-size: 1.28rem; max-width: 62ch; }
+.callout, .exercise, .quiz {
+  margin: 28px 0;
+  padding: 22px 24px;
+  background: var(--panel);
+  border-left: 5px solid var(--accent);
+}
+.mapping { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+.mapping div { padding: 18px; background: var(--panel); border: 1px solid var(--line); }
+.mapping strong { display: block; color: var(--accent); font: 700 .9rem/1.2 system-ui, sans-serif; text-transform: uppercase; }
+code, pre { font-family: "Cascadia Code", Consolas, monospace; }
+code { font-size: .93em; }
+pre {
+  overflow-x: auto;
+  padding: 20px;
+  border-radius: 4px;
+  background: #182028;
+  color: #f7f3e9;
+  line-height: 1.5;
+}
+button {
+  margin: 5px 5px 5px 0;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover, button:focus { background: var(--accent-soft); }
+.feedback { min-height: 1.5em; font-weight: 700; }
+.success { color: var(--success); }
+.next { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); }
+a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .mapping { grid-template-columns: 1fr; }
+  main { margin: 0; width: 100%; border: 0; }
+}
+
+@media print {
+  body { background: white; }
+  main { box-shadow: none; border: 0; margin: 0; width: 100%; }
+  button { display: none; }
+}
