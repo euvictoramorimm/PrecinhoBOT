@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PrecinhoBOT.Api.DTOs;
 using PrecinhoBOT.Api.Services;
 using PrecinhoBOT.Business.Models;
 
@@ -27,8 +28,14 @@ public class CategoriasController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Criar(Categoria categoria)
+    public async Task<IActionResult> Criar(CriarCategoriaDto dados)
     {
+        var categoria = new Categoria
+        {
+            Nome = dados.Nome,
+            Slug = dados.Slug,
+        };
+
         var criada = await _categoriaService.CriarAsync(categoria);
         return CreatedAtAction(nameof(ObterPorId), new { id = criada.Id }, criada);
     }

@@ -13,10 +13,10 @@ public class CategoriaService : ICategoriaService
     }
 
     public Task<IEnumerable<Categoria>> ObterTodasAsync()
-        => _categoriaRepository.ObterTodosAsync();
+        =>  _categoriaRepository.ObterTodosAsync();
 
     public Task<Categoria?> ObterPorIdAsync(Guid id)
-        => _categoriaRepository.ObterPorIdAsync(id);
+        =>  _categoriaRepository.ObterPorIdAsync(id);
 
     public async Task<Categoria> CriarAsync(Categoria categoria)
     {
