@@ -35,11 +35,26 @@ public class OfertasController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Criar(OfertaProduto oferta)
     {
+        if (oferta.PrecoAtual < 0)
+            return BadRequest("O preço não pode ser negativo.");
+
         var criada = await _ofertaService.CriarAsync(oferta);
         if (criada is null)
             return BadRequest("Produto ou loja informados não existem.");
 
         return CreatedAtAction(nameof(ObterPorId), new { id = criada.Id }, criada);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Atualizar(Guid id, OfertaProduto oferta)
+    {
+        if (id != oferta.Id)
+            return BadRequest("O id da rota não corresponde ao id do corpo da requisição.");
+        if (oferta.PrecoAtual < 0)
+            return BadRequest("O preço não pode ser negativo.");
+
+        var atualizada = await _ofertaService.AtualizarAsync(oferta);
+        return atualizada ? NoContent() : NotFound("Oferta, produto ou loja não encontrado.");
     }
 
     [HttpPatch("{id:guid}/preco")]

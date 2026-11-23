@@ -14,12 +14,16 @@ builder.Services.AddSingleton<ILojaRepository, LojaRepository>();
 builder.Services.AddSingleton<IProdutoRepository, ProdutoRepository>();
 builder.Services.AddSingleton<IOfertaProdutoRepository, OfertaProdutoRepository>();
 builder.Services.AddSingleton<ICanalNotificacaoRepository, CanalNotificacaoRepository>();
+builder.Services.AddSingleton<IHistoricoPrecoRepository, HistoricoPrecoRepository>();
+builder.Services.AddSingleton<IPromocaoPublicadaRepository, PromocaoPublicadaRepository>();
 
 builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 builder.Services.AddScoped<ILojaService, LojaService>();
 builder.Services.AddScoped<IProdutoService, ProdutoService>();
 builder.Services.AddScoped<IOfertaProdutoService, OfertaProdutoService>();
 builder.Services.AddScoped<ICanalNotificacaoService, CanalNotificacaoService>();
+builder.Services.AddScoped<IHistoricoPrecoService, HistoricoPrecoService>();
+builder.Services.AddScoped<IPromocaoPublicadaService, PromocaoPublicadaService>();
 
 var app = builder.Build();
 
